@@ -74,7 +74,7 @@ def register(request):
                 user = User.objects.create_user(first_name=first_name, last_name=last_name, username=username,  password=password1, email=email)
                 user.save()
                 messages.info(request, 'User created. Please Login to Continue...')
-                return redirect('created')
+                return redirect('index')
         else:
             print("The Passwords are not matching")
             return redirect('register')
